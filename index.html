@@ -62,7 +62,7 @@
       </div>
       <div class="info-item">
         <span class="info-label">Interests</span>
-        <span class="info-value">LLMs · Computer Vision · MLOps</span>
+        <span class="info-value">Machine Learning · Self-Supervised Learning · Time Series · LLMs</span>
       </div>
     </div>
   </section>
@@ -98,7 +98,7 @@
         </div>
         <div class="stat-row">
           <span class="stat-label">Interests</span>
-          <span class="stat-value">LLMs · Computer Vision · MLOps</span>
+          <span class="stat-value">Machine Learning · Self-Supervised Learning · Time Series · LLMs</span>
         </div>
       </div>
     </div>
@@ -110,6 +110,21 @@
   <div id="experience">
     <div class="section">
       <h2 class="section-title reveal">experience<span class="period">.</span></h2>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Oct 2026 — Present</div>
+        <div>
+          <div class="exp-company">Ikerlan</div>
+          <div class="exp-role">AI Research Intern</div>
+          <p class="exp-desc">
+            Research on latent-space world models and <strong>Joint-Embedding Predictive Architectures (JEPA)</strong>.
+            Adapting JEPA to multivariate time series, using self-supervised learning to model the underlying
+            dynamics of industrial machinery in an abstract latent space instead of reconstructing raw signals.
+            The learned representations are evaluated on downstream regression and classification tasks and
+            benchmarked against classical approaches such as autoencoders.
+          </p>
+        </div>
+      </div>
 
       <div class="exp-item reveal">
         <div class="edu-year">Feb 2026 — July 2026</div>
@@ -199,29 +214,6 @@
       <h2 class="section-title reveal">projects<span class="period">.</span></h2>
       <div class="projects-grid reveal">
 
-        <!--
-        <a href="https://github.com/LarenHernandezCalderon/nl2sql-rag-agent" target="_blank" class="project-card">
-          <span class="project-num">01</span>
-          <div class="card-top">
-            <div class="card-name">
-              Text-to-SQL AI Agent
-              <span class="edu-tag" style="color: #4A7FA5; border-color: #4A7FA5;">Soon</span>
-            </div>
-            <div class="card-arrow">↗</div>
-          </div>
-          <p class="card-desc">
-            Autonomous agent for natural language to SQL translation. Includes a comparative
-            evaluation framework against Snowflake's Cortex Analyst.
-          </p>
-          <div class="card-tags">
-            <span class="tag">LLMs</span>
-            <span class="tag">LangChain</span>
-            <span class="tag">Snowflake</span>
-            <span class="tag">RAG</span>
-          </div>
-        </a>
-        -->
-
         <a href="https://github.com/LarenHernandezCalderon/synthetic-data-engine/tree/main" target="_blank"
           class="project-card">
           <span class="project-num">01</span>
@@ -245,28 +237,29 @@
           </div>
         </a>
 
-        <a href="#" class="project-card">
+        <!-- Industrial project: code is proprietary, so the card has no link -->
+        <div class="project-card">
           <span class="project-num">02</span>
           <div class="card-top">
             <div class="card-name">
-              Text-to-SQL Few-Shot Comparison
-              <span class="edu-tag" style="color: #4A7FA5; border-color: #4A7FA5;">Soon</span>
+              Text-to-SQL Agent for Sales Teams
             </div>
-            <div class="card-arrow">↗</div>
           </div>
           <p class="card-desc">
-            How much does your prompting strategy matter in Text-to-SQL? This benchmark compares zero-shot,
-            static few-shot, and dynamic RAG few-shot on a complex enterprise schema. Real numbers,
-            reproducible results.
+            Multilingual LLM agent that lets Copreci's sales team query corporate data in plain language.
+            Its key idea is dynamic few-shot prompting via RAG: for each question, it retrieves the most
+            similar question–SQL pairs and uses them as examples. Benchmarked against Snowflake's Cortex Analyst.
+            Final Degree Project; the code is proprietary.
           </p>
           <div class="card-tags">
-            <span class="tag">Text-to-SQL</span>
+            <span class="tag">LLM Agents</span>
             <span class="tag">RAG</span>
-            <span class="tag">Few-Shot</span>
-            <span class="tag">LLM</span>
-            <span class="tag">Benchmarking</span>
+            <span class="tag">Text-to-SQL</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">Snowflake</span>
           </div>
-        </a>
+        </div>
+
 
       </div>
     </div>
