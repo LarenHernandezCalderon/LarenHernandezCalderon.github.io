@@ -1,18 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- A signal with a masked block: Fig. 1 at 16px. -->
-  <style>
-    .bg { fill: #FAFAF8; }
-    .ink { stroke: #16181D; }
-    .m { fill: #1F4FA0; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #121418; }
-      .ink { stroke: #E6E8EC; }
-      .m { fill: #8FB2F0; }
-    }
-  </style>
-  <rect class="bg" width="32" height="32" rx="7"/>
-  <path class="ink" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
-        d="M4.5 17h2.5l2-8 2.5 14 2-9 1.5 3"/>
-  <rect class="m" x="17" y="7" width="7" height="18" rx="1.5"/>
-  <path class="ink" fill="none" stroke-width="2.4" stroke-linecap="round" d="M25 17h2.5"/>
+  <!-- LH monogram. Drawn as shapes, not text, so it is crisp at 16 px and
+       needs no font. -->
+  <rect width="32" height="32" rx="7" fill="#16181D"/>
+  <g fill="#FAFAF8">
+    <!-- L -->
+    <rect x="6" y="8" width="3.4" height="16"/>
+    <rect x="6" y="20.6" width="8.2" height="3.4"/>
+    <!-- H -->
+    <rect x="16.6" y="8" width="3.4" height="16"/>
+    <rect x="22.6" y="8" width="3.4" height="16"/>
+    <rect x="16.6" y="14.3" width="9.4" height="3.2"/>
+  </g>
+  <!-- one touch of the accent -->
+  <rect x="6" y="26.6" width="20" height="1.4" rx="0.7" fill="#5B8BE0"/>
 </svg>
