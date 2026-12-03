@@ -1,302 +1,445 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laren Hernandez | Computer Engineer & AI</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laren Hernandez · Teaching Machines to Understand How Industrial Systems Behave</title>
+  <meta name="description"
+    content="Laren Hernandez, computer engineer. AI Research Intern at Ikerlan working on latent-space world models and Joint-Embedding Predictive Architectures (JEPA) for industrial time series; Master's student in Artificial Intelligence at Mondragon Unibertsitatea.">
+  <meta name="author" content="Laren Hernandez">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph / Twitter. Absolute URLs point at the GitHub Pages root. -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Laren Hernandez">
+  <meta property="og:title" content="Laren Hernandez · Teaching Machines to Understand How Industrial Systems Behave">
+  <meta property="og:description"
+    content="Computer engineer. AI Research Intern at Ikerlan: world models, JEPA and self-supervised learning for industrial time series. Master's student in AI at Mondragon Unibertsitatea.">
+  <meta property="og:url" content="https://larenhernandezcalderon.github.io/">
+  <meta property="og:image" content="https://larenhernandezcalderon.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="Paper-style title card: Teaching Machines to Understand How Industrial Systems Behave, by Laren Hernandez, over a vibration signal with a masked block.">
+  <meta property="og:locale" content="en_US">
+  <meta property="profile:first_name" content="Laren">
+  <meta property="profile:last_name" content="Hernandez">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Laren Hernandez · Teaching Machines to Understand How Industrial Systems Behave">
+  <meta name="twitter:description"
+    content="Computer engineer. AI Research Intern at Ikerlan: world models, JEPA and self-supervised learning for industrial time series.">
+  <meta name="twitter:image" content="https://larenhernandezcalderon.github.io/assets/og-image.png">
+  <meta name="twitter:image:alt"
+    content="Paper-style title card with a vibration signal whose middle block is masked.">
+
+  <!-- Theme before first paint (no flash): stored choice, else the OS preference. -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add('js');
+      try { t = localStorage.getItem('lh-theme'); } catch (e) { }
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+      // Fig. 0 is sampled from noise: keep the photo hidden until the sampler
+      // covers it (released by portrait.js, or after 4 s whatever happens).
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('portrait-pending');
+        setTimeout(function () { d.classList.remove('portrait-pending'); }, 4000);
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts use display=swap, so their stylesheet need not block the first
+       paint: fetched early, applied when it arrives. -->
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..600&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..650;1,6..72,400..600&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Classic deferred scripts (not ES modules): modules are blocked on file://,
+       and this page must also open with a double click. Order matters. -->
+  <script defer src="js/modules/util.js"></script>
+  <script defer src="js/modules/page.js"></script>
+  <script defer src="js/modules/portrait-data.js"></script>
+  <script defer src="js/modules/portrait.js"></script>
+  <script defer src="js/modules/attention.js"></script>
+  <script defer src="js/modules/temperature.js"></script>
+  <script defer src="js/modules/figures.js"></script>
+  <script defer src="js/modules/easter-eggs.js"></script>
+  <script defer src="js/main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Laren Hernandez",
+    "jobTitle": "AI Research Intern",
+    "worksFor": { "@type": "Organization", "name": "Ikerlan" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Mondragon Unibertsitatea" },
+      { "@type": "CollegeOrUniversity", "name": "Algebra Bernays University" }
+    ],
+    "knowsLanguage": ["es", "eu", "en"],
+    "knowsAbout": ["World Models", "Self-Supervised Learning", "Deep Learning", "Machine Learning", "Large Language Models"],
+    "address": { "@type": "PostalAddress", "addressRegion": "Basque Country", "addressCountry": "ES" },
+    "email": "mailto:larenher@gmail.com",
+    "url": "https://larenhernandezcalderon.github.io/",
+    "image": "https://larenhernandezcalderon.github.io/assets/laren%20foto.png",
+    "sameAs": [
+      "https://github.com/LarenHernandezCalderon",
+      "https://www.linkedin.com/in/laren-hern%C3%A1ndez-a9037a2a5/"
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
 
-  <nav>
-    <div class="nav-logo">Laren Hernandez<span class="period">.</span></div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="nav-links" id="navLinks">
-      <a href="#hero">home</a>
-      <a href="#experience">experience</a>
-      <a href="#education">education</a>
-      <a href="#projects">projects</a>
-      <a href="#contact">contact</a>
+  <!-- Running head: author · current section · theme -->
+  <header class="runhead">
+    <div class="runhead__inner">
+      <a class="runhead__name" href="#top"><span class="long">Laren Hernandez</span><span class="short">L. Hernandez</span></a>
+      <span class="runhead__here" data-runhead-sec aria-hidden="true">Abstract</span>
+      <details class="runhead__toc">
+        <summary><span data-runhead-sec>Abstract</span><span class="runhead__caret" aria-hidden="true"></span><span class="sr-only"> (contents)</span></summary>
+        <nav aria-label="Contents">
+          <ol class="toc-list">
+            <li><a href="#abstract"><span class="toc__n">0</span>Abstract</a></li>
+            <li><a href="#experience"><span class="toc__n">1</span>Experience</a></li>
+            <li><a href="#education"><span class="toc__n">2</span>Education</a></li>
+            <li><a href="#projects"><span class="toc__n">3</span>Projects</a></li>
+            <li><a href="#contact"><span class="toc__n">4</span>Contact</a></li>
+          </ol>
+        </nav>
+      </details>
     </div>
-  </nav>
+  </header>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-inner">
-      <div class="hero-left">
-        <p class="hero-greeting">Hi, I'm</p>
-        <h1 class="hero-name">Laren<br>Hernandez<span class="period">.</span></h1>
-        <p class="hero-title">Computer Engineer <span style="color: var(--gray-light);">|</span> Artificial Intelligence</p>
-        <p class="hero-bio">
-          Master's student in Artificial Intelligence at Mondragon Unibertsitatea and AI Research Intern at
-          <strong>Ikerlan</strong>, where I teach machines to understand how industrial systems behave using
-          self-supervised learning. I enjoy understanding, building and optimizing algorithms that solve real
-          problems. Based in the Basque Country, Spain.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-dark">View projects →</a>
-          <a href="#contact" class="btn btn-outline">Contact</a>
-        </div>
-      </div>
-      <img class="hero-photo" src="assets/laren foto.png" alt="Laren Hernandez" />
-    </div>
-    <div class="info-strip reveal">
-      <div class="info-item">
-        <span class="info-label">Location</span>
-        <span class="info-value">Basque Country, Spain</span>
-      </div>
-      <div class="info-item">
-        <span class="info-label">Languages</span>
-        <span class="info-value">Spanish · Basque · English</span>
-      </div>
-      <div class="info-item">
-        <span class="info-label">Specialty</span>
-        <span class="info-value">Artificial Intelligence</span>
-      </div>
-      <div class="info-item">
-        <span class="info-label">Interests</span>
-        <span class="info-value">Machine Learning · Self-Supervised Learning · Time Series · LLMs</span>
-      </div>
-    </div>
-  </section>
+  <div class="layout" id="top">
 
-  <hr class="divider">
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc__label" aria-hidden="true">Contents</p>
+      <ol class="toc-list">
+        <li><a href="#abstract"><span class="toc__n">0</span>Abstract</a></li>
+        <li><a href="#experience"><span class="toc__n">1</span>Experience</a></li>
+        <li><a href="#education"><span class="toc__n">2</span>Education</a></li>
+        <li><a href="#projects"><span class="toc__n">3</span>Projects</a></li>
+        <li><a href="#contact"><span class="toc__n">4</span>Contact</a></li>
+      </ol>
+    </nav>
 
-  <!-- ABOUT 
-  <div id="about">
-    <div class="section">
-      <div class="reveal">
-        <h2 class="section-title">about me<span class="period">.</span></h2>
-        <div class="about-text">
-          <p>
-            I'm a computer engineer with a strong focus on artificial intelligence.
-            I combine solid technical foundations with genuine curiosity for systems
-            that learn, adapt, and evolve.
-          </p>
-          <p>
-            I'm comfortable moving between research and production, from designing
-            models to deploying them in real environments where performance and
-            reliability actually matter.
-          </p>
-        </div>
-      </div>
-      <div class="about-stats reveal">
-        <div class="stat-row">
-          <span class="stat-label">Specialty</span>
-          <span class="stat-value">Artificial Intelligence</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-label">Languages</span>
-          <span class="stat-value">Spanish · Basque · English</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-label">Interests</span>
-          <span class="stat-value">Machine Learning · Self-Supervised Learning · Time Series · LLMs</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  -->
-  <hr class="divider">
+    <main class="paper" id="main" tabindex="-1">
 
-  <!-- EXPERIENCE -->
-  <div id="experience">
-    <div class="section">
-      <h2 class="section-title reveal">experience<span class="period">.</span></h2>
+      <!-- ── Title block ─────────────────────────────────────────── -->
+      <header class="title-block block">
+        <figure class="author marginal">
+          <span class="author__frame">
+            <picture>
+              <source srcset="assets/laren-foto-author.webp" type="image/webp">
+              <img class="author__img" src="assets/laren%20foto.png" alt="Portrait of Laren Hernandez" width="1152"
+                height="721" decoding="async">
+            </picture>
+          </span>
+        </figure>
 
-      <div class="exp-item reveal">
-        <div class="exp-date">Oct 2026 - Present</div>
-        <div>
-          <div class="exp-company">Ikerlan</div>
-          <div class="exp-role">AI Research Intern</div>
-          <p class="exp-desc">
-            Research on latent-space world models and <strong>Joint-Embedding Predictive Architectures (JEPA)</strong>.
-            Adapting JEPA to multivariate time series, using self-supervised learning to model the underlying
-            dynamics of industrial machinery in an abstract latent space instead of reconstructing raw signals.
-            The learned representations are evaluated on downstream regression and classification tasks and
-            benchmarked against classical approaches such as autoencoders.
-          </p>
-        </div>
-      </div>
+        <p class="kicker">Personal page<span class="sep" aria-hidden="true">·</span>v3<span class="sep"
+            aria-hidden="true">·</span><time datetime="2026-12">December 2026</time></p>
 
-      <div class="exp-item reveal">
-        <div class="edu-year">Feb 2026 - July 2026</div>
-        <div>
-          <div class="exp-company">Copreci</div>
-          <div class="exp-role">AI Research &amp; Development Intern (Final Degree Project)</div>
-          <p class="exp-desc">
-            Led the full R&amp;D lifecycle of a corporate Text-to-SQL solution: from benchmarking
-            Snowflake's <strong>Cortex Analyst</strong> to developing a custom, multilingual LLM agent.
-            The agent featured a self-learning system with dynamic few-shot prompting via RAG, and included a robust
-            evaluation framework to quantitatively compare performance and accuracy.
-          </p>
-        </div>
-      </div>
+        <h1 class="title">Teaching Machines to Understand How Industrial Systems Behave</h1>
 
-      <div class="exp-item reveal">
-        <div class="exp-date">Sept 2023 - July 2025</div>
-        <div>
-          <div class="exp-company">Copreci</div>
-          <div class="exp-role">RPA Developer</div>
-          <p class="exp-desc">
-            Automated high-volume, manual business processes using UiPath, including automated
-            delivery note recording, employee leave tracking, and end-to-end logistics management systems.
-          </p>
-        </div>
-      </div>
+        <p class="authors"><span class="authors__name">Laren Hernandez</span><sup class="aff-mark">1,2</sup></p>
+        <p class="affils"><span><sup>1</sup>Ikerlan</span> <span><sup>2</sup>Mondragon Unibertsitatea</span></p>
 
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- EDUCATION -->
-  <div id="education">
-    <div class="section">
-      <h2 class="section-title reveal">education<span class="period">.</span></h2>
-
-      <div class="edu-item reveal">
-        <div class="edu-year">Sept 2026 - June 2028</div>
-        <div>
-          <span class="edu-location">Bilbao, Spain</span>
-          <div class="edu-degree" style="margin-bottom: 0.2rem;">
-            Master in Artificial Intelligence
+        <dl class="byline">
+          <div>
+            <dt>Role</dt>
+            <dd>Computer Engineer · Artificial Intelligence</dd>
           </div>
-          <div class="edu-tag" style="border: none; padding: 0; margin: 0 0 0.75rem 0; display: block;">Soon</div>
-          <div class="edu-school">Mondragon Unibertsitatea</div>
-          <div class="edu-gpa">Grade: <span>Available upon completion</span></div>
-        </div>
-      </div>
-
-      <div class="edu-item reveal">
-        <div class="edu-year">Sept 2025 - Feb 2026</div>
-        <div>
-          <span class="edu-location">Zagreb, Croatia</span>
-          <div class="edu-degree" style="margin-bottom: 0.2rem;">
-            Erasmus+ Exchange Semester
+          <div>
+            <dt>Location</dt>
+            <dd>Basque Country, Spain</dd>
           </div>
-          <div class="edu-tag" style="border: none; padding: 0; margin: 0 0 0.75rem 0; display: block;">Computer Software Engineering</div>
-          <div class="edu-school">Algebra Bernays University</div>
-          <div class="edu-gpa">Grade: 9.66 <span>/ 10.0</span></div>
-        </div>
-      </div>
-
-      <div class="edu-item reveal">
-        <div class="edu-year">Sept 2022 - July 2026</div>
-        <div>
-          <span class="edu-location">Mondragon, Spain</span>
-          <div class="edu-degree" style="margin-bottom: 0.2rem;">
-            Bachelor's Degree in Computer Science
+          <div>
+            <dt>Languages</dt>
+            <dd>Spanish · Basque · English</dd>
           </div>
-          <div class="edu-tag"
-            style="border: none; padding: 0; margin: 0 0 0.75rem 0; display: block; line-height: 1.4;">Honors in
-            Artificial Intelligence &amp; Software Analysis and Development</div>
-          <div class="edu-school">Mondragon Unibertsitatea</div>
-          <div class="edu-gpa">Grade: 8.11 <span>/ 10.0</span></div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:larenher@gmail.com">larenher@gmail.com</a></dd>
+          </div>
+        </dl>
+      </header>
+
+      <!-- ── Abstract ────────────────────────────────────────────── -->
+      <section class="abstract block" id="abstract" aria-labelledby="abstract-h">
+        <h2 class="abstract__h" id="abstract-h">Abstract</h2>
+
+        <div class="temp marginal" id="temperature">
+          <label class="temp__label" for="temp-range">temperature = <span class="temp__val"
+              data-temp-val>0.0</span></label>
+          <input class="temp__range" id="temp-range" type="range" min="0" max="2" step="0.1" value="0"
+            aria-describedby="temp-note">
+          <p class="temp__note" id="temp-note" data-temp-note>greedy: the actual text</p>
         </div>
-      </div>
 
-    </div>
-  </div>
 
-  <hr class="divider">
+        <p class="abstract__body" data-abstract>I am a Master’s student in Artificial Intelligence at Mondragon
+          Unibertsitatea and an AI Research Intern at Ikerlan, where I teach machines to understand how industrial
+          systems behave using self-supervised learning. I enjoy understanding, building and optimizing algorithms that solve real
+          problems.</p>
 
-  <!-- PROJECTS -->
-  <div id="projects">
-    <div class="section">
-      <h2 class="section-title reveal">projects<span class="period">.</span></h2>
-      <div class="projects-grid reveal">
+        <p class="sr-only" id="attn-help">Optional: focus a word in the abstract to draw its attention arcs; the arrow
+          keys move between words.</p>
 
-        <a href="https://github.com/LarenHernandezCalderon/synthetic-data-engine/tree/main" target="_blank"
-          class="project-card">
-          <span class="project-num">01</span>
-          <div class="card-top">
-            <div class="card-name">
-              TabSynth: Synthetic Data Engine
+        <p class="keywords"><b>Keywords</b>: World Models · Self-Supervised Learning · Deep Learning · Machine
+          Learning · LLMs &amp; Beyond</p>
+      </section>
+
+      <!-- ── 1. Experience ───────────────────────────────────────── -->
+      <section class="section block" id="experience" aria-labelledby="experience-h">
+        <h2 class="section__h reveal" id="experience-h"><span class="section__n">1.</span>Experience</h2>
+
+        <div class="log">
+          <ol class="log__list">
+
+            <li class="ckpt reveal">
+              <h3 class="ckpt__h"><span class="ckpt__role">AI Research Intern</span></h3>
+              <p class="ckpt__meta"><span class="ckpt__org">Ikerlan</span><span class="ckpt__date"><time
+                    datetime="2026-10">Oct 2026</time> – present</span></p>
+              <p>Research on latent-space world models and <strong>Joint-Embedding Predictive Architectures
+                  (JEPA)</strong>. Adapting JEPA to multivariate time series, using
+                self-supervised learning to model the underlying dynamics of industrial machinery in an abstract
+                latent space instead of reconstructing raw signals. The
+                learned representations are evaluated on downstream regression and classification tasks and
+                benchmarked against classical approaches such as autoencoders.</p>
+            </li>
+
+            <li class="ckpt reveal">
+              <h3 class="ckpt__h"><span class="ckpt__role">AI Research &amp; Development Intern</span>
+              </h3>
+              <p class="ckpt__meta"><span class="ckpt__org">Copreci · Final Degree Project</span><span
+                  class="ckpt__date"><time datetime="2026-02">Feb 2026</time> – <time datetime="2026-07">Jul
+                    2026</time></span></p>
+              <p>Led the full R&amp;D lifecycle of a corporate Text-to-SQL solution: from benchmarking
+                Snowflake’s <strong>Cortex Analyst</strong> to developing a custom, multilingual LLM agent. The agent
+                featured a self-learning system with dynamic few-shot prompting via RAG, and included a robust evaluation framework to quantitatively compare
+                performance and accuracy.</p>
+            </li>
+
+            <li class="ckpt reveal">
+              <h3 class="ckpt__h"><span class="ckpt__role">RPA Developer</span></h3>
+              <p class="ckpt__meta"><span class="ckpt__org">Copreci</span><span class="ckpt__date"><time
+                    datetime="2023-09">Sep 2023</time> – <time datetime="2025-07">Jul 2025</time></span></p>
+              <p>Automated high-volume, manual business processes using UiPath, including automated delivery note
+                recording, employee leave tracking, and end-to-end logistics management systems.</p>
+            </li>
+
+          </ol>
+        </div>
+      </section>
+
+      <!-- ── 2. Education ────────────────────────────────────────── -->
+      <section class="section block" id="education" aria-labelledby="education-h">
+        <h2 class="section__h reveal" id="education-h"><span class="section__n">2.</span>Education</h2>
+
+        <figure class="tbl wide reveal" aria-labelledby="tbl-1-cap">
+          <figcaption class="tbl__cap" id="tbl-1-cap">Pre-training corpus, in
+            order of ingestion. Grades on a 10-point scale.</figcaption>
+          <table>
+            <colgroup>
+              <col class="c-period">
+              <col class="c-prog">
+              <col class="c-inst">
+              <col class="c-grade">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Period</th>
+                <th scope="col">Programme</th>
+                <th scope="col">Institution</th>
+                <th scope="col" class="num">Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="period">Sep 2022 – Jul 2026</td>
+                <th scope="row">Bachelor’s Degree in Computer Science<span class="sub">Honors in Artificial
+                    Intelligence &amp; Software Analysis and Development</span></th>
+                <td>Mondragon Unibertsitatea<span class="sub">Mondragon, Spain</span></td>
+                <td class="num">8.11 <span class="of">/ 10.0</span></td>
+              </tr>
+              <tr>
+                <td class="period">Sep 2025 – Feb 2026</td>
+                <th scope="row">Erasmus+ Exchange Semester<span class="sub">Computer Software Engineering</span></th>
+                <td>Algebra Bernays University<span class="sub">Zagreb, Croatia</span></td>
+                <td class="num">9.66 <span class="of">/ 10.0</span></td>
+              </tr>
+              <tr>
+                <td class="period">Sep 2026 – Jun 2028</td>
+                <th scope="row">Master in Artificial Intelligence<span class="sub">In progress</span></th>
+                <td>Mondragon Unibertsitatea<span class="sub">Bilbao, Spain</span></td>
+                <td class="num num--pending">Available upon completion</td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+      </section>
+
+      <!-- ── 3. Projects ─────────────────────────────────────────── -->
+      <section class="section block" id="projects" aria-labelledby="projects-h">
+        <h2 class="section__h reveal" id="projects-h"><span class="section__n">3.</span>Projects</h2>
+
+        <div class="projects wide">
+
+          <article class="proj reveal" id="proj-tabsynth" aria-labelledby="proj-tabsynth-h">
+            <figure class="proj__fig">
+              <div class="proj__viz tsviz" data-viz="tabsynth" role="img"
+                aria-label="Animation: a private spreadsheet of customers (name, age, city, salary) goes through TabSynth, and a synthetic spreadsheet comes out with the same columns and similar values but different, invented people.">
+                <div class="tsviz__in" aria-hidden="true">
+                  <div class="sheet">
+                    <p class="sheet__bar"><span class="sheet__file">customers.xlsx</span><span
+                        class="pill pill--priv">private</span></p>
+                    <table class="sheet__grid">
+                      <thead><tr><th></th><th>name</th><th>age</th><th>city</th><th>salary €</th></tr></thead>
+                      <tbody>
+                        <tr><th>1</th><td>Ane Etxeberria</td><td>34</td><td>Bilbao</td><td>41,200</td></tr>
+                        <tr><th>2</th><td>Jon Agirre</td><td>29</td><td>Donostia</td><td>35,800</td></tr>
+                        <tr><th>3</th><td>Maite López</td><td>46</td><td>Gasteiz</td><td>52,100</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="tsviz__mid"><span class="tsviz__arrow">↓</span> TabSynth <span class="tsviz__state"
+                      data-ts-state>same schema · new rows</span></p>
+                  <div class="sheet sheet--syn">
+                    <p class="sheet__bar"><span class="sheet__file">synthetic.xlsx</span><span
+                        class="pill pill--syn">shareable</span></p>
+                    <table class="sheet__grid">
+                      <thead><tr><th></th><th>name</th><th>age</th><th>city</th><th>salary €</th></tr></thead>
+                      <tbody>
+                        <tr><th>1</th><td data-syn>Leire Arana</td><td data-syn>33</td><td data-syn>Bilbao</td><td data-syn>40,700</td></tr>
+                        <tr><th>2</th><td data-syn>Unai Gómez</td><td data-syn>30</td><td data-syn>Donostia</td><td data-syn>36,400</td></tr>
+                        <tr><th>3</th><td data-syn>Nerea Olano</td><td data-syn>45</td><td data-syn>Gasteiz</td><td data-syn>51,300</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="proj__cap">A private spreadsheet in, a shareable one out: same columns and
+                statistics, none of the real customers. (All names here are invented, on both sides.)</figcaption>
+            </figure>
+            <div class="proj__head">
+              <h3 class="proj__title" id="proj-tabsynth-h"><a
+                  href="https://github.com/LarenHernandezCalderon/synthetic-data-engine/tree/main" target="_blank"
+                  rel="noopener">TabSynth: Synthetic Data Engine</a></h3>
             </div>
-            <div class="card-arrow">↗</div>
-          </div>
-          <p class="card-desc">
-            An auto-adaptive, zero-configuration pipeline that generates high-quality synthetic tabular data. It
-            autonomously analyzes datasets, preserves complex correlations, and generates privacy-preserving data while
-            ensuring real values never leave the system.
-          </p>
-          <div class="card-tags">
-            <span class="tag">Diffusion Models</span>
-            <span class="tag">Auto-Adaptive</span>
-            <span class="tag">PyTorch</span>
-            <span class="tag">Zero-Config</span>
-            <span class="tag">Data Privacy</span>
-          </div>
-        </a>
+            <p class="proj__desc">An auto-adaptive, zero-configuration pipeline that generates high-quality synthetic
+              tabular data. It autonomously analyzes datasets, preserves complex correlations, and generates
+              privacy-preserving data while ensuring real values never leave the system.</p>
+            <ul class="tags" aria-label="Tags">
+              <li>Diffusion Models</li>
+              <li>Auto-Adaptive</li>
+              <li>PyTorch</li>
+              <li>Zero-Config</li>
+              <li>Data Privacy</li>
+            </ul>
+            <span class="proj__link" aria-hidden="true">Code on GitHub <span class="arr">↗</span></span>
+          </article>
 
-        <!-- Industrial project: code is proprietary, so the card has no link -->
-        <div class="project-card">
-          <span class="project-num">02</span>
-          <div class="card-top">
-            <div class="card-name">
-              Text-to-SQL Agent for Sales Teams
-              <span class="edu-tag" style="color: #4A7FA5; border-color: #4A7FA5;">Industry</span>
+          <!-- Industrial project: proprietary code, so there is deliberately no link. -->
+          <article class="proj reveal" id="proj-text2sql" aria-labelledby="proj-text2sql-h">
+            <figure class="proj__fig">
+              <div class="proj__viz" data-viz="sql">
+                <div class="sqlviz sqlviz--static">
+                  <div class="sqlviz__row"><span class="sqlviz__k">es</span><span class="sqlviz__q"
+                      lang="es">¿Cuántos pedidos se recibieron en marzo?</span></div>
+                  <div class="sqlviz__row"><span class="sqlviz__k">eu</span><span class="sqlviz__q"
+                      lang="eu">Zenbat eskaera jaso ziren martxoan?</span></div>
+                  <div class="sqlviz__row"><span class="sqlviz__k">en</span><span class="sqlviz__q">How many orders
+                      were received in March?</span></div>
+                  <div class="sqlviz__row"><span class="sqlviz__k">sql</span><code class="sqlviz__sql"><span
+                        class="kw">SELECT</span> <span class="fn">COUNT(*)</span> <span class="kw">FROM</span> <span
+                        class="id">orders</span> <span class="kw">WHERE</span> <span
+                        class="fn">MONTH(order_date)</span> = <span class="num">3</span>;</code></div>
+                </div>
+              </div>
+              <figcaption class="proj__cap">Dynamic few-shot prompting: retrieve
+                the <i>k</i> most similar solved (question, SQL) pairs, then decode. One query in Spanish, Basque and
+                English. The schema shown is illustrative.</figcaption>
+            </figure>
+            <div class="proj__head">
+              <h3 class="proj__title" id="proj-text2sql-h">Text-to-SQL Agent for Sales Teams</h3>
+              <span class="badge">Industry · proprietary code</span>
             </div>
-          </div>
-          <p class="card-desc">
-            Multilingual LLM agent that lets Copreci's sales team query corporate data in plain language.
-            Its key idea is dynamic few-shot prompting via RAG: for each question, it retrieves the most
-            similar question-SQL pairs and uses them as examples. Benchmarked against Snowflake's Cortex Analyst.
-            Final Degree Project; the code is proprietary.
-          </p>
-          <div class="card-tags">
-            <span class="tag">LLM Agents</span>
-            <span class="tag">RAG</span>
-            <span class="tag">Text-to-SQL</span>
-            <span class="tag">LangChain</span>
-            <span class="tag">Snowflake</span>
-          </div>
-        </div>
+            <p class="proj__desc">Multilingual LLM agent that lets Copreci’s sales team query corporate data in plain
+              language. Its key idea is dynamic few-shot prompting via RAG: for each question, it retrieves the most
+              similar question-SQL pairs and uses them as examples. Benchmarked against Snowflake’s Cortex Analyst.
+              Final Degree Project; the code is proprietary.</p>
+            <ul class="tags" aria-label="Tags">
+              <li>LLM Agents</li>
+              <li>RAG</li>
+              <li>Text-to-SQL</li>
+              <li>LangChain</li>
+              <li>Snowflake</li>
+            </ul>
+            <p class="proj__closed">No public repository</p>
+          </article>
 
-      </div>
-    </div>
+        </div>
+      </section>
+
+      <!-- ── Contact ─────────────────────────────────────────────── -->
+      <section class="section block contact" id="contact" aria-labelledby="contact-h">
+        <h2 class="section__h reveal" id="contact-h"><span class="section__n">4.</span>Contact</h2>
+        <p class="contact__lede reveal">Got a project, an idea, or want to collaborate? Drop me an email or reach out
+          on LinkedIn.</p>
+
+        <p class="contact__mail reveal"><a href="mailto:larenher@gmail.com">larenher@gmail.com</a><button
+            class="copy" type="button" data-copy="larenher@gmail.com" aria-label="Copy email address">copy</button></p>
+
+        <ul class="contact__links reveal">
+          <li><a href="https://www.linkedin.com/in/laren-hern%C3%A1ndez-a9037a2a5/" target="_blank"
+              rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/LarenHernandezCalderon" target="_blank" rel="noopener">GitHub <span
+                class="arr" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+
+    </main>
   </div>
 
-  <hr class="divider">
-
-  <!-- CONTACT -->
-  <div id="contact">
-    <div class="section">
-      <div class="reveal">
-        <h2 class="section-title">let's talk<span class="period">.</span></h2>
-        <p class="contact-desc">
-          Got a project, an idea, or want to collaborate? Drop me an email or reach out on LinkedIn and
-          I'll get back to you within 24h.
-        </p>
-        <a href="mailto:larenher@gmail.com" class="contact-email">larenher@gmail.com</a>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/laren-hern%C3%A1ndez-a9037a2a5/" target="_blank" class="social-row">
-            <span class="social-name">LinkedIn</span><span>↗</span>
-          </a>
-          <a href="https://github.com/LarenHernandezCalderon" target="_blank" class="social-row">
-            <span class="social-name">GitHub</span><span>↗</span>
-          </a>
-        </div>
+  <footer class="footer">
+    <div class="layout">
+      <div class="footer__body">
+        <p class="footer__meta"><span>© 2026 Laren Hernandez</span><span>Basque Country, Spain</span><a
+            href="#top">Back to top ↑</a></p>
       </div>
     </div>
-  </div>
-
-  <footer>
-    <span>© 2026 Laren Hernandez</span>
-    <span>Basque Country, Spain</span>
   </footer>
 
-  <script src="js/main.js"></script>
+  <div class="toasts" aria-live="polite"></div>
+  <div class="sr-only" id="sr-live" aria-live="polite"></div>
 
+  <!-- Photo filter for the dark theme: grayscale quantised to six cool levels. -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <filter id="vq" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncR type="discrete" tableValues="0.071 0.237 0.403 0.57 0.736 0.902" />
+        <feFuncG type="discrete" tableValues="0.078 0.244 0.411 0.577 0.744 0.91" />
+        <feFuncB type="discrete" tableValues="0.094 0.26 0.426 0.593 0.759 0.925" />
+      </feComponentTransfer>
+    </filter>
+  </svg>
 </body>
 
 </html>
